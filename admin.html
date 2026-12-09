@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Painel de Cota&ccedil;&otilde;es | GERMAX
+  </title>
+  <link href="/styles.css" rel="stylesheet"/>
+  <link href="/admin.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body class="admin-body">
+  <header class="admin-top">
+   <a class="brand" href="/">
+    <img alt="" src="/germax-logo.jpg"/>
+    <span>
+     GERMAX
+     <small>
+      PAINEL DE COTA&Ccedil;&Otilde;ES
+     </small>
+    </span>
+   </a>
+   <a class="back-link" href="/">
+    &larr; Voltar ao site
+   </a>
+  </header>
+  <main class="admin-wrap">
+   <section class="login-card" id="loginPanel">
+    <div class="section-kicker">
+     ACESSO RESTRITO
+    </div>
+    <h1>
+     Bem-vindo
+     <em>
+      de volta.
+     </em>
+    </h1>
+    <p>
+     Entre para acompanhar as solicita&ccedil;&otilde;es de cota&ccedil;&atilde;o recebidas pelo site.
+    </p>
+    <form id="loginForm">
+     <label>
+      E-mail
+      <input autocomplete="username" name="email" placeholder="seu@email.com" required="" type="email"/>
+     </label>
+     <label>
+      Senha
+      <input autocomplete="current-password" name="password" placeholder="Sua senha" required="" type="password"/>
+     </label>
+     <button class="btn gold submit">
+      Entrar no painel
+      <span>
+       &rarr;
+      </span>
+     </button>
+     <div class="admin-feedback" id="loginFeedback" role="status">
+     </div>
+    </form>
+    <small class="secure-note">
+     &Aacute;rea privada &middot; sess&atilde;o protegida
+    </small>
+   </section>
+   <section hidden="" id="dashboard">
+    <div class="dash-heading">
+     <div>
+      <div class="section-kicker">
+       GEST&Atilde;O DE ATENDIMENTO
+      </div>
+      <h1>
+       Central de
+       <em>
+        cota&ccedil;&otilde;es.
+       </em>
+      </h1>
+      <p>
+       Visualize solicita&ccedil;&otilde;es e acompanhe o andamento de cada atendimento.
+      </p>
+     </div>
+     <button class="btn dark" id="logoutBtn">
+      Sair &nearrow;
+     </button>
+    </div>
+    <div class="stats">
+     <article>
+      <small>
+       TOTAL RECEBIDO
+      </small>
+      <b id="totalCount">
+       0
+      </b>
+      <span>
+       solicita&ccedil;&otilde;es
+      </span>
+     </article>
+     <article>
+      <small>
+       NOVAS
+      </small>
+      <b id="newCount">
+       0
+      </b>
+      <span>
+       aguardando atendimento
+      </span>
+     </article>
+     <article>
+      <small>
+       EM ATENDIMENTO
+      </small>
+      <b id="progressCount">
+       0
+      </b>
+      <span>
+       em andamento
+      </span>
+     </article>
+     <article>
+      <small>
+       CONCLU&Iacute;DAS
+      </small>
+      <b id="doneCount">
+       0
+      </b>
+      <span>
+       finalizadas
+      </span>
+     </article>
+    </div>
+    <div class="toolbar">
+     <input id="searchInput" placeholder="Buscar por nome, telefone, e-mail ou seguro..."/>
+     <select id="statusFilter">
+      <option>
+       Todas
+      </option>
+      <option>
+       Nova
+      </option>
+      <option>
+       Em atendimento
+      </option>
+      <option>
+       Conclu&iacute;da
+      </option>
+      <option>
+       Arquivada
+      </option>
+     </select>
+     <a class="btn gold export" href="/api/quotes.csv">
+      Exportar CSV &darr;
+     </a>
+    </div>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         CLIENTE
+        </th>
+        <th>
+         INTERESSE
+        </th>
+        <th>
+         CONTATO
+        </th>
+        <th>
+         DATA
+        </th>
+        <th>
+         STATUS
+        </th>
+        <th>
+         DETALHES
+        </th>
+       </tr>
+      </thead>
+      <tbody id="quoteRows">
+       <tr>
+        <td colspan="6">
+         Carregando...
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="dash-foot">
+     Os dados exibidos s&atilde;o solicita&ccedil;&otilde;es reais enviadas pelo formul&aacute;rio deste site. Mantenha o acesso restrito.
+    </p>
+   </section>
+  </main>
+  <script src="/admin.js">
+  </script>
+ </body>
+</html>
